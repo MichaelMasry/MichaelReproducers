@@ -2,12 +2,12 @@
 
 
 # Create a tempelate
-lxc launch ubuntu:24.04 c-template
+lxc launch ubuntu:24.04 v-template --vm
 sleep 8
-lxc file push /etc/ssl/certs/landscape_server_ca.crt c-template/etc/ssl/certs/landscape_server_ca.crt
-lxc exec c-template -- bash -c 'echo "10.249.128.1 myhost.example.com" >> /etc/hosts'
-lxc exec c-template -- bash -c 'DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y landscape-client'
-lxc stop c-template
+lxc file push /etc/ssl/certs/landscape_server_ca.crt v-template/etc/ssl/certs/landscape_server_ca.crt
+lxc exec v-template -- bash -c 'echo "10.249.128.1 myhost.example.com" >> /etc/hosts'
+lxc exec v-template -- bash -c 'DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y landscape-client'
+lxc stop v-template
 sleep 15
 
 
@@ -16,7 +16,7 @@ sleep 15
 for i in $(seq -w 1 23); do
   NAME="client-$i"
   echo "=== Creating and registering $NAME ==="
-  lxc copy c-template "$NAME"
+  lxc copy v-template "$NAME"
   lxc start "$NAME"
   sleep 5
   lxc exec "$NAME" -- landscape-config \
