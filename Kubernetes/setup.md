@@ -32,7 +32,8 @@ modprobe br_netfilter
 printf "overlay\nbr_netfilter\n" > /etc/modules-load.d/k8s.conf
 printf "net.bridge.bridge-nf-call-iptables = 1\nnet.bridge.bridge-nf-call-ip6tables = 1\nnet.ipv4.ip_forward = 1\n" > /etc/sysctl.d/k8s.conf
 sysctl --system
-export TERM=xterm-256color
+echo 'export TERM=xterm-256color' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 ## Install K8s:
