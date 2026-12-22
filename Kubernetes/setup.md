@@ -51,6 +51,8 @@ sudo systemctl enable --now kubelet
 ```
 ## Init Master only
 ```
+snap install helm
+export PATH=$PATH:/snap/bin
 kubeadm init --apiserver-advertise-address 10.12.242.178 --pod-network-cidr "10.244.0.0/16" --upload-certs
 ```
 ### To start using your cluster, you need to run the following as a regular user:
